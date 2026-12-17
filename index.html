@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROBOLOGY - Teach a Robot to See.</title>
+<meta name="description" content="An interactive explorable about how line-following robots sense, decide and steer. Experiment with sensors, thresholds and control.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<a class="skip" href="#home">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap navin">
+    <a href="#home" class="logo" aria-label="ROBOLOGY home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="7" width="24" height="16" rx="4" fill="none" stroke="#22d3ee" stroke-width="2"/><circle cx="11" cy="15" r="2.5" fill="#34d399"/><circle cx="19" cy="15" r="2.5" fill="#34d399"/><path d="M0 26h30" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 3"/></svg>
+      ROBO<span>LOGY</span>
+    </a>
+    <button id="burger" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">&#9776;</button>
+    <nav id="navlinks" aria-label="Main">
+      <a href="#home">Home</a><a href="#discover">Discover</a><a href="#lab">Robot Lab</a><a href="#studio">Sensor Studio</a><a href="#arena">Arena</a><a href="#experiment">Experiment</a><a href="#learn">Learn</a><a href="#mission">Mission</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ LANDING ============ -->
+<section id="home" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Hack Club Explorables &middot; Interactive robotics</p>
+      <h1>TEACH A ROBOT TO SEE.</h1>
+      <p class="lead">Can you teach a machine to understand the world through two tiny sensors?</p>
+      <p>Every autonomous robot makes thousands of tiny decisions. Discover how.</p>
+      <p class="muted">No textbook marathon here. You'll poke at sensors, break a robot on purpose, then fix it. Nothing is pre-recorded: the robot really reads its sensors and steers itself.</p>
+      <a class="btn primary big" href="#discover">START EXPLORING</a>
+      <ol class="journey" aria-label="Your learning journey">
+        <li><a href="#discover">See</a></li><li><a href="#lab">Drive</a></li><li><a href="#studio">Calibrate</a></li><li><a href="#arena">Compete</a></li><li><a href="#learn">Learn</a></li><li><a href="#mission">Finish</a></li>
+      </ol>
+    </div>
+    <svg id="hero-svg" viewBox="0 0 520 300" role="img" aria-label="Animated robot following a curvy line">
+      <path id="hero-path" d="M30 230 C 130 230, 150 90, 260 90 S 400 230, 490 110" fill="none" stroke="#10141b" stroke-width="14" stroke-linecap="round"/>
+      <path class="hero-dash" d="M30 230 C 130 230, 150 90, 260 90 S 400 230, 490 110" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 10"/>
+      <g>
+        <rect x="-18" y="-13" width="36" height="26" rx="5" fill="#1f6feb" stroke="#22d3ee" stroke-width="2"/>
+        <circle cx="17" cy="-7" r="3.5" fill="#34d399"/><circle cx="17" cy="7" r="3.5" fill="#34d399"/>
+        <animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#hero-path"/></animateMotion>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ DISCOVER ============ -->
+<section id="discover">
+  <div class="wrap">
+    <p class="eyebrow">Discovery</p><h2>How does a robot see?</h2>
+    <p class="lead">ASK: a robot has no eyes. So how does it know where a line is?</p>
+    <div class="grid2">
+      <div class="panel">
+        <h3>Experiment 1: IR reflective sensors</h3>
+        <p class="muted">An IR sensor sends out invisible light and measures how much comes back. Pick a surface under each sensor and drag the distance.</p>
+        <div class="two">
+          <div class="sens"><label for="dz-l-surf">Left sensor surface</label><select id="dz-l-surf"></select>
+            <div class="bar"><i id="dz-l-bar"></i></div><p><strong id="dz-l-val">0</strong> <span id="dz-l-state"></span></p></div>
+          <div class="sens"><label for="dz-r-surf">Right sensor surface</label><select id="dz-r-surf"></select>
+            <div class="bar"><i id="dz-r-bar"></i></div><p><strong id="dz-r-val">0</strong> <span id="dz-r-state"></span></p></div>
+        </div>
+        <div class="ctl"><label for="dz-dist">Distance to surface</label><input type="range" id="dz-dist" min="2" max="30" value="8"><output id="dz-dist-out"></output></div>
+        <p class="status" id="dz-explain" aria-live="polite"></p>
+        <p class="note">Heads up: these numbers are made up for teaching. Real readings depend on the sensor design, surface reflectivity, distance and calibration, so none of this is a hardware spec.</p>
+      </div>
+      <div class="panel">
+        <h3>Experiment 2: why does sensor placement matter?</h3>
+        <p class="muted">The line below is 16px wide. Slide the sensors apart.</p>
+        <svg viewBox="0 0 300 120" class="plsvg" role="img" aria-label="Two sensors above a line">
+          <rect width="300" height="120" fill="#c9d1db"/><rect x="126" y="0" width="48" height="120" fill="#10141b"/>
+          <circle id="pl-l" cx="140" cy="60" r="9" stroke="#0a1020" stroke-width="3"/><circle id="pl-r" cx="160" cy="60" r="9" stroke="#0a1020" stroke-width="3"/>
+        </svg>
+        <div class="ctl"><label for="pl-spacing">Sensor spacing</label><input type="range" id="pl-spacing" min="2" max="60" value="12"><output id="pl-out"></output></div>
+        <p class="status" id="pl-note" aria-live="polite"></p>
+        <h3>From readings to decisions</h3>
+        <p class="muted">Left dark? Line is left, steer left. Right dark? Steer right. Both dark? Straight ahead. Neither? Lost! A robot can follow a line without ever knowing what a "line" is.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROBOT LAB ============ -->
+<section id="lab">
+  <div class="wrap">
+    <p class="eyebrow">Main simulator</p><h2>Robot Lab</h2>
+    <p class="lead">EXPERIMENT: press Start and watch the robot steer itself using only its two sensors. Then break it.</p>
+    <div class="labgrid">
+      <div>
+        <canvas id="lab-canvas" class="sim" tabindex="-1" role="img" aria-label="Top-down simulation of a line following robot"></canvas>
+        <div class="bar-row">
+          <button id="lab-start" class="btn primary">Start</button><button id="lab-step" class="btn">Step</button><button id="lab-reset" class="btn">Reset</button>
+          <label class="inl" for="lab-track">Track</label><select id="lab-track"></select>
+        </div>
+        <p id="lab-status" class="status" aria-live="polite">Press Start. Green dots = sensors that currently see the line.</p>
+        <ol class="chain" aria-label="How the robot decides">
+          <li><b>1 Sensors</b><span data-f="chainSense">-</span></li>
+          <li><b>2 Error</b><span data-f="error">-</span></li>
+          <li><b>3 Steering</b><span data-f="steer">-</span></li>
+          <li><b>4 Motors</b><span data-f="motors">-</span></li>
+          <li><b>5 Movement</b><span data-f="chainMove">-</span></li>
+        </ol>
+        <p class="note">Simplified model: flat floor, perfect wheels (plus a little motor lag), no wheel slip, noise-free sensors. Real robots are messier.</p>
+      </div>
+      <div class="panel side">
+        <div role="tablist" aria-label="Lab panels" class="tabs">
+          <button class="tab" role="tab" data-panel="tab-settings" id="t1">Settings</button>
+          <button class="tab" role="tab" data-panel="tab-control" id="t2">Control Room</button>
+          <button class="tab" role="tab" data-panel="tab-debug" id="t3">Debugger</button>
+        </div>
+        <div id="tab-settings" role="tabpanel" aria-labelledby="t1"><div id="lab-controls" class="controls"></div>
+          <p class="muted small">Try: what if the sensors are too far apart? Why does it struggle when it goes too fast?</p></div>
+        <div id="tab-control" role="tabpanel" aria-labelledby="t2" hidden>
+          <p class="muted small"><strong>Mode 1 - simple rules.</strong> The active rule lights up:</p>
+          <ul class="rules"><li data-rule="10">Left sensor on line &rarr; turn left</li><li data-rule="01">Right sensor on line &rarr; turn right</li><li data-rule="11">Both on line &rarr; straight</li><li data-rule="00">Neither &rarr; lost, keep last turn</li></ul>
+          <p class="muted small"><strong>Mode 2 - proportional.</strong> steering = Kp &times; error</p>
+          <dl class="kv"><dt>Error</dt><dd data-f="error">-</dd><dt>Steering</dt><dd data-f="steer">-</dd><dt>Left motor</dt><dd data-f="vl">-</dd><dt>Right motor</dt><dd data-f="vr">-</dd></dl>
+          <div class="meter"><span>L</span><div class="bar"><i data-bar="vl"></i></div></div>
+          <div class="meter"><span>R</span><div class="bar"><i data-bar="vr"></i></div></div>
+          <canvas id="lab-graph" width="600" height="150" class="graph" aria-label="Graph of error and steering over time"></canvas>
+          <p class="muted small"><span class="c1">&#9632;</span> error &nbsp; <span class="c2">&#9632;</span> steering</p>
+          <p class="status" data-f="kpNote"></p>
+        </div>
+        <div id="tab-debug" role="tabpanel" aria-labelledby="t3" hidden>
+          <dl class="kv"><dt>Algorithm</dt><dd data-f="algo">-</dd><dt>Left sensor</dt><dd data-f="sensL">-</dd><dt>Right sensor</dt><dd data-f="sensR">-</dd><dt>Error</dt><dd data-f="error">-</dd><dt>Steering</dt><dd data-f="steer">-</dd><dt>Position</dt><dd>x <span data-f="x"></span>, y <span data-f="y"></span></dd><dt>Heading</dt><dd data-f="heading">-</dd><dt>Status</dt><dd><span data-f="status"></span> <span data-f="time"></span></dd></dl>
+          <div class="bar-row"><button id="dbg-step" class="btn small">Step 1</button><button id="dbg-step10" class="btn small">Step 10</button><button id="dbg-clear" class="btn small">Clear log</button></div>
+          <ul id="dbg-log" class="log" aria-live="off" aria-label="Decision log"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SENSOR STUDIO ============ -->
+<section id="studio">
+  <div class="wrap">
+    <p class="eyebrow">Experiment</p><h2>Sensor Studio</h2>
+    <p class="lead">Drag the robot (or click it and use arrow keys) over the line, floor and the shadowy patch. Then find a threshold that classifies all three correctly.</p>
+    <div class="labgrid">
+      <div>
+        <canvas id="studio-canvas" class="sim" tabindex="0" role="application" aria-label="Sensor bench. Drag the robot or use arrow keys."></canvas>
+        <p class="status">Left sensor: <strong id="st-l">-</strong> &nbsp;|&nbsp; Right sensor: <strong id="st-r">-</strong></p>
+      </div>
+      <div class="panel side">
+        <div id="studio-controls" class="controls"></div>
+        <h3>Calibration activity</h3>
+        <ul id="calib-list" class="calib"></ul>
+        <p id="calib-msg" class="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARENA ============ -->
+<section id="arena">
+  <div class="wrap">
+    <p class="eyebrow">Challenge arena</p><h2>Four levels. Zero auto-wins.</h2>
+    <div id="lv-buttons" class="bar-row"></div><p id="arena-count" class="muted"></p>
+    <div class="labgrid">
+      <div>
+        <canvas id="arena-canvas" class="sim" role="img" aria-label="Challenge arena track"></canvas>
+        <div class="bar-row"><button id="arena-start" class="btn primary">Start</button><button id="arena-reset" class="btn">Reset</button></div>
+        <div class="bar progress" role="progressbar" aria-label="Track progress"><i id="arena-bar"></i></div>
+        <p id="arena-status" class="status" aria-live="polite"></p>
+      </div>
+      <div class="panel side">
+        <p><strong>Objective:</strong> <span id="arena-obj"></span></p>
+        <p><strong>Engineering idea:</strong> <span id="arena-concept"></span></p>
+        <p class="muted"><strong>Hint:</strong> <span id="arena-hint"></span></p>
+        <div id="arena-controls" class="controls"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIMENT ============ -->
+<section id="experiment">
+  <div class="wrap">
+    <p class="eyebrow">Experiment mode</p><h2>Your experiment notebook</h2>
+    <p class="lead">Every slider is free to play with in the Robot Lab. Log what you tried and what happened. It's saved in this browser.</p>
+    <div class="grid2">
+      <div class="panel">
+        <h3>Current settings</h3><p id="nb-cur" class="mono"></p>
+        <label for="nb-note">What did you observe?</label>
+        <textarea id="nb-note" rows="3" placeholder="e.g. at speed 200 it flew off the sharp turn"></textarea>
+        <div class="bar-row"><button id="nb-save" class="btn primary">Save entry</button><button id="nb-reset" class="btn danger">Reset everything</button></div>
+        <h3>Best successful run</h3><p id="nb-best" class="mono"></p>
+      </div>
+      <div class="panel"><h3>Entries</h3><ul id="nb-list" class="nb"></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section id="learn">
+  <div class="wrap">
+    <p class="eyebrow">Learning hub</p><h2>Seven quick lessons</h2>
+    <div id="learn-grid" class="cards"></div>
+  </div>
+</section>
+
+<!-- ============ MISSION ============ -->
+<section id="mission">
+  <div class="wrap">
+    <p class="eyebrow">Final engineering mission</p><h2>You are the engineer.</h2>
+    <p class="lead">"Your robot has to navigate the track. You are the engineer. Configure the sensors, tune the controller, and get your robot to the finish."</p>
+    <div class="labgrid">
+      <div>
+        <canvas id="m-canvas" class="sim" role="img" aria-label="Final mission track"></canvas>
+        <div class="bar-row"><button id="m-start" class="btn primary">Start</button><button id="m-reset" class="btn">Reset</button></div>
+        <div class="bar progress" role="progressbar" aria-label="Mission progress"><i id="m-bar"></i></div>
+        <p id="m-status" class="status" aria-live="polite">Configure, then press Start. You have 60 seconds.</p>
+      </div>
+      <div class="panel side"><div id="m-controls" class="controls"></div></div>
+    </div>
+    <div id="m-done" class="panel done" hidden>
+      <h3>&#10003; MISSION STATUS: COMPLETE</h3>
+      <p class="mono" id="m-summary"></p>
+      <h4>Concepts you used</h4><ul id="m-concepts"></ul>
+      <button id="m-replay" class="btn primary">Replay mission</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><p>ROBOLOGY &middot; made for the Hack Club Explorables Challenge &middot; MIT licensed &middot; every visual is drawn with code, no stock assets.</p></div></footer>
+
+<script src="js/storage.js"></script>
+<script src="js/tracks.js"></script>
+<script src="js/sensors.js"></script>
+<script src="js/robot.js"></script>
+<script src="js/controller.js"></script>
+<script src="js/debugger.js"></script>
+<script src="js/simulator.js"></script>
+<script src="js/challenges.js"></script>
+<script src="js/learning.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+/* responsive.css - phones + tablets */
+@media (max-width:900px){
+  .hero-grid,.grid2,.labgrid{grid-template-columns:1fr}
+  .chain{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .burger{display:block}
+  #navlinks{display:none;position:absolute;top:60px;left:0;right:0;background:#0a1020;border-bottom:1px solid var(--line);flex-direction:column;padding:8px 20px}
+  #navlinks.open{display:flex}
+  #navlinks a{padding:12px 4px}
+  section{padding:48px 0}
+  .two{grid-template-columns:1fr}
+  .inl{margin-left:0}
+}
